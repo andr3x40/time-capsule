@@ -246,7 +246,7 @@ function renderList(items) {
                 <span class="subtitle">${item.subtitle ?? ""}</span>
             </div>
             <div class="chart-difficulty">
-                <div class="difficulty variant-count">${variantCount}</div>
+                <div class="difficulty variant-count with-tooltip" data-tooltip="${variantCount} ${getInstrumentName(filters.instrument)} Variant${variantCount == 1 ? "" : "s"}">${variantCount}</div>
             </div>
         ` : `
             <div class="chart-marker marker-${item.sourceCode.toLowerCase()} with-tooltip" data-tooltip="${source}">${item.sourceCode}</div>
@@ -256,11 +256,11 @@ function renderList(items) {
                 <span class="subtitle">${item.subtitle ?? ""}</span>
             </div>
             <div class="chart-difficulty">
-                <div class="difficulty difficulty-1${intensityDisplay[0] === "-" ? " difficulty-empty" : intensityDisplay[0].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[0]}</div>
-                <div class="difficulty difficulty-2${intensityDisplay[1] === "-" ? " difficulty-empty" : intensityDisplay[1].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[1]}</div>
-                <div class="difficulty difficulty-3${intensityDisplay[2] === "-" ? " difficulty-empty" : intensityDisplay[2].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[2]}</div>
-                <div class="difficulty difficulty-4${intensityDisplay[3] === "-" ? " difficulty-empty" : intensityDisplay[3].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[3]}</div>
-                <div class="difficulty difficulty-5${intensityDisplay[4] === "-" ? " difficulty-empty" : intensityDisplay[4].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[4]}</div>
+                <div class="difficulty with-tooltip difficulty-1${intensityDisplay[0] === undefined || intensityDisplay[0] == "-" ? " difficulty-empty" : intensityDisplay[0].endsWith('&#8314') ? " difficulty-plus" : ""}" data-tooltip="Easy">${intensityDisplay[0]}</div>
+                <div class="difficulty with-tooltip difficulty-2${intensityDisplay[1] === undefined || intensityDisplay[1] == "-" ? " difficulty-empty" : intensityDisplay[1].endsWith('&#8314') ? " difficulty-plus" : ""}" data-tooltip="Medium">${intensityDisplay[1]}</div>
+                <div class="difficulty with-tooltip difficulty-3${intensityDisplay[2] === undefined || intensityDisplay[2] == "-" ? " difficulty-empty" : intensityDisplay[2].endsWith('&#8314') ? " difficulty-plus" : ""}" data-tooltip="Hard">${intensityDisplay[2]}</div>
+                <div class="difficulty with-tooltip difficulty-4${intensityDisplay[3] === undefined || intensityDisplay[3] == "-" ? " difficulty-empty" : intensityDisplay[3].endsWith('&#8314') ? " difficulty-plus" : ""}" data-tooltip="Expert">${intensityDisplay[3]}</div>
+                <div class="difficulty with-tooltip difficulty-5${intensityDisplay[4] === undefined || intensityDisplay[4] == "-" ? " difficulty-empty" : intensityDisplay[4].endsWith('&#8314') ? " difficulty-plus" : ""}" data-tooltip="Expert+">${intensityDisplay[4]}</div>
             </div>
         `
 

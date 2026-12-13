@@ -4,8 +4,8 @@
 /* filter box */
 .map-list-filters {
     display: grid;
-    grid-template-areas: "search-box select-box select-box select-box";
-    grid-template-columns: 3fr 1fr 1fr 1fr;
+    grid-template-areas: "search-box select-box select-box";
+    grid-template-columns: 3fr 1fr 1fr;
     gap: 15px;
     padding: 15px;
 }
@@ -17,7 +17,7 @@
 
 .map-card {
     width: 1fr;
-    height: 30px;
+    height: 25px;
     
     display: grid;
     grid-template-areas: "chart-marker chart-info chart-difficulty";
@@ -32,7 +32,7 @@
     background: linear-gradient(to bottom, var(--dark-400) 0, var(--dark-500) 20%, var(--dark-600) 48%);
 }
 .map-card:hover {
-    height: 75px;
+    height: 60px;
     cursor: pointer;
     background: linear-gradient(to bottom, var(--dark-200) 0, var(--dark-300) 3%, var(--dark-400) 20%, var(--dark-500) 48%, var(--dark-600) 52%);
 }
@@ -128,7 +128,7 @@
     font-variant-numeric: tabular-nums;
     
     color: var(--dark);
-    font-weight: 800;
+    font-weight: 900;
     
     width: 44px;
     height: 20px;
@@ -157,7 +157,7 @@
 .difficulty.difficulty-6 {
     background: linear-gradient(to bottom, var(--indigo-25) 0, var(--indigo-50) 3%, var(--indigo-100) 20%, var(--indigo-200) 48%, var(--indigo-300) 52%);
 }
-.difficulty.difficulty-0 {
+.difficulty.difficulty-0, .difficulty.variant-count {
     background: linear-gradient(to bottom, var(--gray-25) 0, var(--gray-50) 3%, var(--gray-100) 20%, var(--gray-200) 48%, var(--gray-300) 52%);
 }
 

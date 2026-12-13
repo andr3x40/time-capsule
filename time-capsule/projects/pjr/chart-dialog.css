@@ -1,5 +1,26 @@
 @import "/palette.css";
 
+dialog:open {
+    transform: rotateX(0deg);
+    opacity: 1;
+}
+
+dialog {
+    transition: overlay 0.25s   cubic-bezier(0.16, 1, 0.3,  1),
+                display 0.25s   cubic-bezier(0.16, 1, 0.3,  1) allow-discrete,
+                opacity 0.25s   cubic-bezier(0.16, 1, 0.3,  1),
+                transform 0.2s cubic-bezier(0.5,  1, 0.89, 1);
+    transform: rotateX(90deg);
+    opacity: 0;
+}
+
+@starting-style {
+    dialog[open] {
+        transform: rotateX(90deg);
+        opacity: 0;
+    }
+}
+
 #map-detail-dialog {
     background: var(--dark);
     border: 1px solid rgb(from var(--light) r g b / 0.5);
