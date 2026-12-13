@@ -76,8 +76,7 @@
 .track-info {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 10px 0;
+    align-items: center;
 }
 
 .track-info div {
@@ -99,7 +98,7 @@
     padding: 2px 30px;
 }
 
-.album-year-genre, .length-bpm {
+.album-year, .genre, .length, .bpm {
     font-size: 0.9em;
 }
 
@@ -147,17 +146,27 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    
-    border-radius: 6px;
-    background: linear-gradient(to bottom, rgb(from var(--light-200) r g b / 0.05), rgb(from var(--light-200) r g b / 0.02) );
-    border: 1px solid rgb(from var(--light) r g b / 0.5);
-    box-shadow: 2px 2px 3px rgb(from var(--dark) r g b / 0.8), inset -1px -1px 0 rgb(from var(--light) r g b / 0.2);
-    padding: 10px 25px;
 }
 
 .instrument-name {
     font-size: large;
     font-weight: 700;
+}
+
+.difficulty-info-display {
+    display: flex;
+    flex-direction: row;
+
+    gap: 6px;
+    align-items: center;
+}
+
+.difficulty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+    border-radius: 5px;
 }
 
 .variants {
@@ -350,4 +359,11 @@
     flex-direction: column;
     text-align: right;
     justify-content: center;
+}
+
+.map-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }

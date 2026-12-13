@@ -25,7 +25,7 @@ function camelToTitleCase(str) {
 function getShortIntensity(intensity) {
     if (intensity === undefined) return "";
     const closerIntensity = Math.round(intensity)
-    let displayIntensity = String(Math.trunc(intensity)).padStart(2, '0') // display the intensity with two numbers instead of one
+    let displayIntensity = String(Math.trunc(intensity))
     // if the rounded intensity is bigger, add a +
     if (intensity >= 1 && closerIntensity > intensity) {
         displayIntensity = displayIntensity + '&#8314'
@@ -75,28 +75,6 @@ function getDifficultyClass(instrument, difficulty) {
 
 function getRandomInt(max) {
     return Math.floor(Math.random() * max);
-}
-
-function getDifficultyTier(intensity) {
-    if (intensity === undefined) return 0; // nothing to show
-    if (intensity < 1.0)  return 0; // freebie tier
-    if (intensity < 3.5)  return 1; // beginner tier
-    if (intensity < 6.5)  return 2; // intermediate tier
-    if (intensity < 9.5)  return 3; // advanced tier
-    if (intensity < 12.5) return 4; // expert tier
-    if (intensity < 15.5) return 5; // grandmaster tier
-                          return 6; // super grandmaster tier
-}
-
-function getDifficultyTicks(intensity) {
-    if (intensity === undefined) return [0, 0, 0, 0, 0, 0];
-    const tick1 = Math.trunc(1/3 * (intensity + 2.5))
-    const tick2 = Math.trunc(1/3 * (intensity + 2))
-    const tick3 = Math.trunc(1/3 * (intensity + 1.5))
-    const tick4 = Math.trunc(1/3 * (intensity + 1))
-    const tick5 = Math.trunc(1/3 * (intensity + 0.5))
-    const tick6 = Math.trunc(1/3 * intensity)
-    return [tick1, tick2, tick3, tick4, tick5, tick6]
 }
 
 function formatTime(time) {
@@ -256,18 +234,14 @@ function renderList(items) {
                 }
             }
         }
-        const difficultyTier = aggregate ? 0 : getDifficultyTier(variantDisplay.intensity)
-        const difficultyTicks = aggregate ? [0, 0, 0, 0, 0, 0] : getDifficultyTicks(variantDisplay.intensity)
+        
+        const difficultyClass = aggregate ? 0 : getDifficultyClass(filters.instrument, filters.difficulty)
         
         const intensityDisplay = aggregate ? variantDisplay.intensity : getShortIntensity(variantDisplay.intensity);
         const intensityPlus = aggregate ? false : intensityDisplay.endsWith('&#8314')
 
-        const artist = item.featurings ? `${item.artist} ft. ${item.featurings.join(', ')}` : item.artist;
-
-        const source = getSourceName(item.sourceCode);
-
         card.innerHTML = `
-            <div class="chart-difficulty${intensityPlus ? " chart-difficulty-plus" : ""} tier-${difficultyTier}">${intensityDisplay}</div>
+            <div class="chart-difficulty${intensityPlus ? " chart-difficulty-plus" : ""} tier-${difficultyClass}">${intensityDisplay}</div>
             <div class="chart-info"><div>${item.title ?? "Untitled"}</div><div class="subtitle">${item.subtitle ?? ""}</div></div>
         `;
 
@@ -469,21 +443,28 @@ function clearDialog(dialog) {
     }
 }
 
+function renderPreview(item) {
+
+}
+
 // when clicking on a map card, open thee dialog for that specific card
 document.getElementById('map-list-container').addEventListener('click', (e) => {
     const card = e.target.closest('.map-card');
     if (!card) return;
     const item = filteredItems[card.dataset.index];
-    openDialog(item);
+    renderPreview(item);
 });
 
 // close the dialog by clicking on the X button or clicking outside the dialog
+/*
 document.getElementById('close-dialog').addEventListener('click', () => {
     const dialog = document.getElementById('map-detail-dialog');
     dialog.close();
     clearDialog(dialog);
 });
+*/
 
+/*
 document.getElementById('map-detail-dialog').addEventListener('click', (e) => {
     const dialog = e.currentTarget;
     const rect = dialog.getBoundingClientRect();
@@ -495,6 +476,7 @@ document.getElementById('map-detail-dialog').addEventListener('click', (e) => {
         clearDialog(dialog);
     }
 });
+*/
 
 async function load() {
     // load charts

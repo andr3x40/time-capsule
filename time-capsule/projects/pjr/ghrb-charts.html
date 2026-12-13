@@ -80,7 +80,48 @@
             </div>
             <article id="map-list-container">
                 <div class="map-preview">
-
+                    <div class="track-info">
+                        <span class="album-year" id="chart-album-year">${item.album} (${item.year})</span>
+                    </div>
+                    <div class="jacket-container">
+                        <img class="jacket" id="chart-jacket" src="/assets/images/placeholder.jpg" alt="">
+                    </div>
+                    <div class="track-info">
+                        <span class="artist" id="chart-artist">${item.artist}</span>
+                        <span class="title" id="chart-title">${item.title}</span>
+                        <span class="subtitle" id="chart-subtitle">${item.subtitle ?? ""}</span>
+                    </div>
+                    <div class="track-info">
+                        <span class="genre" id="genre">${item.subgenre}</span>
+                        <span class="length" id="chart-length">${item.length}</span>
+                        <span class="bpm" id="chart-bpm">${item.bpm}</span>
+                    </div>
+                    <div class="difficulty-info">
+                        <span class="instrument" id="instrument">${item.instrument}</span>
+                        <div class="difficulty-info-display">
+                            <div class="difficulty diff-easy">
+                                <span>Easy</span>
+                                <span id="difficulty-easy">1</span>
+                            </div>
+                            <div class="difficulty diff-medium">
+                                <span>Medium</span>
+                                <span id="difficulty-medium">1</span>
+                            </div>
+                            <div class="difficulty diff-hard">
+                                <span>Hard</span>
+                                <span id="difficulty-hard">1</span>
+                            </div>
+                            <div class="difficulty diff-expert">
+                                <span>Expert</span>
+                                <span id="difficulty-expert">1</span>
+                            </div>
+                            <div class="difficulty diff-expertplus">
+                                <span>Expert+</span>
+                                <span id="difficulty-expertplus">1</span>
+                            </div>
+                        </div>
+                    </div>
+                    
                 </div>
                 <div class="map-list" id="map-list">
                     <div class="map-card">
@@ -146,7 +187,7 @@
                 </div>
             </article>
         </section>
-        <!-- dialog to show details about a chart -->
+        <!-- dialog to show details about a chart (deprecated)
         <dialog id="map-detail-dialog">
             <button id="close-dialog" aria-label="Close">✕</button>
             <div class="dialog-content">
@@ -175,7 +216,7 @@
                     Hover variants for more info
                 </div>
                 <div class="dialog-chart-variants" id="chart-variants">
-                    <!-- example
+                    example
                     <div class="instrument">
                         <div class="instrument-name">5 Fret Lead Guitar</div>
                         <div class="variants">
@@ -205,7 +246,6 @@
                             </div>
                         </div>
                     </div>
-                    -->
                 </div>
                 <hr>
                 <div class="dialog-footer">
@@ -239,6 +279,7 @@
                 </div>
             </div>
         </dialog>
+        -->
         <hr>
         <footer>
             Project R makes use of copyrighted material in a fair way, without intention of copyright infringement.<br>
