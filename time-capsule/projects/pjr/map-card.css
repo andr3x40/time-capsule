@@ -38,16 +38,12 @@
 }
 
 /* hide additional elements when not hovered */
-.map-card .artist,
-.map-card .difficulty-ticks {
+.map-card .artist {
     display: none;
 }
 /* display additional elements when hovered (set inline for spans, block for divs, flex for flexboxes) */
 .map-card:hover .artist {
     display: inline;
-}
-.map-card:hover .difficulty-ticks {
-    display: flex;
 }
 
 .chart-marker {
@@ -102,11 +98,11 @@
 
 .chart-difficulty {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
     
-    gap: 3px;
+    gap: 5px;
 }
 
 .artist {
@@ -128,47 +124,41 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     font-variant-numeric: tabular-nums;
     
     color: var(--dark);
-    font-weight: 700;
+    font-weight: 800;
     
-    height: 24px;
-    border-radius: 12px;
-    
-    padding: 0 4px 0px 12px;
-}
-
-.difficulty.difficulty-1, .difficulty-ticks .tick-1 {
-    background: linear-gradient(to bottom, var(--blue-25) 0, var(--blue-50) 3%, var(--blue-100) 20%, var(--blue-200) 48%, var(--blue-300) 52%);
-}
-.difficulty.difficulty-2, .difficulty-ticks .tick-2 {
-    background: linear-gradient(to bottom, var(--mint-25) 0, var(--mint-50) 3%, var(--mint-100) 20%, var(--mint-200) 48%, var(--mint-300) 52%);
-}
-.difficulty.difficulty-3, .difficulty-ticks .tick-3 {
-    background: linear-gradient(to bottom, var(--yellow-25) 0, var(--yellow-50) 3%, var(--yellow-100) 20%, var(--yellow-200) 48%, var(--yellow-300) 52%);
-}
-.difficulty.difficulty-4, .difficulty-ticks .tick-4 {
-    background: linear-gradient(to bottom, var(--red-25) 0, var(--red-50) 3%, var(--red-100) 20%, var(--red-200) 48%, var(--red-300) 52%);
-}
-.difficulty.difficulty-5, .difficulty-ticks .tick-5 {
-    background: linear-gradient(to bottom, var(--purple-25) 0, var(--purple-50) 3%, var(--purple-100) 20%, var(--purple-200) 48%, var(--purple-300) 52%);
-}
-.difficulty.difficulty-6, .difficulty-ticks .tick-6 {
-    background: linear-gradient(to bottom, var(--indigo-25) 0, var(--indigo-50) 3%, var(--indigo-100) 20%, var(--indigo-200) 48%, var(--indigo-300) 52%);
-}
-.difficulty.difficulty-0, .difficulty-ticks .tick-0 {
-    background: linear-gradient(to bottom, var(--gray-25) 0, var(--gray-50) 3%, var(--gray-100) 20%, var(--gray-200) 48%, var(--gray-300) 52%);
-}
-
-.intensity {
-    background: linear-gradient(to bottom, var(--dark-100) 0, var(--dark-200) 3%, var(--dark-300) 20%, var(--dark-400) 48%, var(--dark-500) 52%);
-    border-radius: 12px;
-    color: var(--light);
     width: 44px;
+    height: 20px;
+    border-radius: 22px;
+
     text-align: center;
     min-width: 44px;
+    min-height: 20px;
+}
+
+.difficulty.difficulty-1 {
+    background: linear-gradient(to bottom, var(--blue-25) 0, var(--blue-50) 3%, var(--blue-100) 20%, var(--blue-200) 48%, var(--blue-300) 52%);
+}
+.difficulty.difficulty-2 {
+    background: linear-gradient(to bottom, var(--mint-25) 0, var(--mint-50) 3%, var(--mint-100) 20%, var(--mint-200) 48%, var(--mint-300) 52%);
+}
+.difficulty.difficulty-3 {
+    background: linear-gradient(to bottom, var(--yellow-25) 0, var(--yellow-50) 3%, var(--yellow-100) 20%, var(--yellow-200) 48%, var(--yellow-300) 52%);
+}
+.difficulty.difficulty-4 {
+    background: linear-gradient(to bottom, var(--red-25) 0, var(--red-50) 3%, var(--red-100) 20%, var(--red-200) 48%, var(--red-300) 52%);
+}
+.difficulty.difficulty-5 {
+    background: linear-gradient(to bottom, var(--purple-25) 0, var(--purple-50) 3%, var(--purple-100) 20%, var(--purple-200) 48%, var(--purple-300) 52%);
+}
+.difficulty.difficulty-6 {
+    background: linear-gradient(to bottom, var(--indigo-25) 0, var(--indigo-50) 3%, var(--indigo-100) 20%, var(--indigo-200) 48%, var(--indigo-300) 52%);
+}
+.difficulty.difficulty-0 {
+    background: linear-gradient(to bottom, var(--gray-25) 0, var(--gray-50) 3%, var(--gray-100) 20%, var(--gray-200) 48%, var(--gray-300) 52%);
 }
 
 .difficulty-name {
@@ -238,4 +228,8 @@
     height: 3px;
     border-radius: 1px;
     background-color: white;
+}
+
+.difficulty-empty {
+    display: none;
 }

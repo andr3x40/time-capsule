@@ -3,8 +3,7 @@ let filteredItems = [];
 let filters = {
     search: "",
     source: "all",
-    instrument: "leadGuitar5",
-    difficulty: "expert"
+    instrument: "leadGuitar5"
 }
 
 /*
@@ -25,12 +24,22 @@ function camelToTitleCase(str) {
 function getShortIntensity(intensity) {
     if (intensity === undefined) return "-";
     const closerIntensity = Math.round(intensity)
-    let displayIntensity = String(Math.trunc(intensity)).padStart(2, '0') // display the intensity with two numbers instead of one
+    let displayIntensity = String(Math.trunc(intensity))
     // if the rounded intensity is bigger, add a +
     if (intensity >= 1 && closerIntensity > intensity) {
         displayIntensity = displayIntensity + '&#8314'
     }
     return displayIntensity;
+}
+
+function getIntensities(variants) {
+    if (variants === undefined) return []
+    easy = variants["easy"]?.intensity
+    medium = variants["medium"]?.intensity
+    hard = variants["hard"]?.intensity
+    expert = variants["expert"]?.intensity
+    expertplus = variants["expert+"]?.intensity
+    return [easy, medium, hard, expert, expertplus]
 }
 
 function getInstrumentName(instrument) {
@@ -75,17 +84,6 @@ function getDifficultyClass(instrument, difficulty) {
 
 function getRandomInt(max) {
     return Math.floor(Math.random() * max);
-}
-
-function getDifficultyTier(intensity) {
-    if (intensity === undefined) return 0; // nothing to show
-    if (intensity < 1.0)  return 0; // freebie tier
-    if (intensity < 3.5)  return 1; // beginner tier
-    if (intensity < 6.5)  return 2; // intermediate tier
-    if (intensity < 9.5)  return 3; // advanced tier
-    if (intensity < 12.5) return 4; // expert tier
-    if (intensity < 15.5) return 5; // grandmaster tier
-                          return 6; // super grandmaster tier
 }
 
 function getDifficultyTicks(intensity) {
@@ -158,7 +156,6 @@ function loadFilters() {
     filters.search = document.getElementById('filter-search').value.trim().toLowerCase();
     filters.source = document.getElementById('filter-source').value;
     filters.instrument = document.getElementById('filter-instrument').value;
-    filters.difficulty = document.getElementById('filter-difficulty').value;
 }
 
 function applySearchFilter() {
@@ -171,10 +168,6 @@ function applySourceFilter() {
 }
 function applyInstrumentFilter() {
     filters.instrument = document.getElementById('filter-instrument').value;
-    renderFilteredList(currentItems)
-}
-function applyDifficultyFilter() {
-    filters.difficulty = document.getElementById('filter-difficulty').value;
     renderFilteredList(currentItems)
 }
 
@@ -214,58 +207,38 @@ function renderList(items) {
         card.className = 'map-card';
         card.dataset.index = index
         
-        let variantDisplay;
+        let variantsDisplay = [];
         let aggregate = false;
+        let variantCount = 0;
         // if set to check all instruments, count all the variants
         if (filters.instrument == "all") {
             aggregate = true;
-            let k = 0
             for (let i in item.variants) {
                 for (let j in item.variants[i]) {
-                    k = k + 1
+                    variantCount = variantCount + 1
                 }
             }
-            variantDisplay = {
-                intensity: k,
-                difficulty: "Variants"
-            }
         }
-        // if set to a specific instrument but all difficulties, count the difficulties
-        else if (filters.instrument != "all" && filters.difficulty == "all") {
-            aggregate = true;
+        // if set to a specific instrument, show all the difficulties
+        else if (filters.instrument != "all") {
+            aggregate = false;
             let k = 0
-            for (let j in item.variants[filters.instrument]) {
-                k = k + 1
-            }
-            variantDisplay = {
-                intensity: k,
-                difficulty: "Variants"
-            }
+            variantsDisplay = item.variants[filters.instrument]
         }
-        // otherwise, show the specific variant
-        else {
-            let instrumentDisplay = item.variants[filters.instrument]
-            if (instrumentDisplay !== undefined) {
-                variantDisplay = instrumentDisplay[filters.difficulty]
-            }
-            // if there's nothing to find with the given filters, set a fallback variant display to show nothing is there
-            if (instrumentDisplay === undefined || variantDisplay === undefined) {
-                variantDisplay = {
-                    intensity: undefined,
-                    difficulty: ""
-                }
-            }
-        }
-        const difficultyTier = aggregate ? 0 : getDifficultyTier(variantDisplay.intensity)
-        const difficultyTicks = aggregate ? [0, 0, 0, 0, 0, 0] : getDifficultyTicks(variantDisplay.intensity)
         
-        const intensityDisplay = aggregate ? variantDisplay.intensity : getShortIntensity(variantDisplay.intensity);
+        const intensities = aggregate ? null : getIntensities(variantsDisplay);
+        const intensityDisplay = []
+        if (!aggregate) {
+            for (let x of intensities) {
+                intensityDisplay.push(getShortIntensity(x))
+            }
+        }
         
         const artist = item.featurings ? `${item.artist} ft. ${item.featurings.join(', ')}` : item.artist;
 
         const source = getSourceName(item.sourceCode);
 
-        card.innerHTML = `
+        card.innerHTML = aggregate ? `
             <div class="chart-marker marker-${item.sourceCode.toLowerCase()} with-tooltip" data-tooltip="${source}">${item.sourceCode}</div>
             <div class="chart-info">
                 <span class="artist">${artist ?? "Unknown Artist"}</span>
@@ -273,20 +246,23 @@ function renderList(items) {
                 <span class="subtitle">${item.subtitle ?? ""}</span>
             </div>
             <div class="chart-difficulty">
-                <div class="difficulty difficulty-${difficultyTier}">
-                    <span class="difficulty-name" data-difficulty="${camelToTitleCase(filters.difficulty)}">${variantDisplay.difficulty ?? camelToTitleCase(filters.difficulty)}</span>
-                    <span class="intensity">${intensityDisplay}</span>
-                </div>
-                <div class="difficulty-ticks">
-                    <div class="tick-${difficultyTicks[0]}"></div>
-                    <div class="tick-${difficultyTicks[1]}"></div>
-                    <div class="tick-${difficultyTicks[2]}"></div>
-                    <div class="tick-${difficultyTicks[3]}"></div>
-                    <div class="tick-${difficultyTicks[4]}"></div>
-                    <div class="tick-${difficultyTicks[5]}"></div>
-                </div>
+                <div class="difficulty variant-count">${variantCount}</div>
             </div>
-        `;
+        ` : `
+            <div class="chart-marker marker-${item.sourceCode.toLowerCase()} with-tooltip" data-tooltip="${source}">${item.sourceCode}</div>
+            <div class="chart-info">
+                <span class="artist">${artist ?? "Unknown Artist"}</span>
+                <h2 class="title">${item.title ?? "Untitled"}</h2>
+                <span class="subtitle">${item.subtitle ?? ""}</span>
+            </div>
+            <div class="chart-difficulty">
+                <div class="difficulty difficulty-1${intensityDisplay[0] === "-" ? " difficulty-empty" : intensityDisplay[0].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[0]}</div>
+                <div class="difficulty difficulty-2${intensityDisplay[1] === "-" ? " difficulty-empty" : intensityDisplay[1].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[1]}</div>
+                <div class="difficulty difficulty-3${intensityDisplay[2] === "-" ? " difficulty-empty" : intensityDisplay[2].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[2]}</div>
+                <div class="difficulty difficulty-4${intensityDisplay[3] === "-" ? " difficulty-empty" : intensityDisplay[3].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[3]}</div>
+                <div class="difficulty difficulty-5${intensityDisplay[4] === "-" ? " difficulty-empty" : intensityDisplay[4].endsWith('&#8314') ? " difficulty-plus" : ""}">${intensityDisplay[4]}</div>
+            </div>
+        `
 
         container.appendChild(card);
     });
@@ -529,4 +505,3 @@ document.addEventListener('DOMContentLoaded', load);
 document.getElementById('filter-search').addEventListener('input', applySearchFilter);
 document.getElementById('filter-source').addEventListener('change', applySourceFilter);
 document.getElementById('filter-instrument').addEventListener('change', applyInstrumentFilter);
-document.getElementById('filter-difficulty').addEventListener('change', applyDifficultyFilter);
