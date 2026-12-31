@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AirSandboxBuildReloadHold">{}</component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="bbfbcdba-2063-4ba3-9e0c-0454822e8164" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="rhythmdx" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;andr3x40&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/andr3x40/time-capsule.git&quot;,
+    &quot;accountId&quot;: &quot;1ce99cfe-27bc-41d4-b555-779cc0192b5b&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000107205561353" />
+      <entry key="MS500" value="1.1236725462809452" />
+      <entry key="S2" value="1.95064187652047" />
+      <entry key="S5" value="2.4791234165996294" />
+      <entry key="S10" value="2.750959530349775" />
+      <entry key="S30" value="7.098572143863797" />
+      <entry key="S60" value="23.90070731592642" />
+      <entry key="M2" value="65.05608382247041" />
+      <entry key="M5" value="177.30643968444713" />
+      <entry key="M10" value="347.39737186923475" />
+      <entry key="M15" value="525.6434554592805" />
+      <entry key="M30" value="1071.7982304576833" />
+      <entry key="H1" value="1990.0247714455952" />
+      <entry key="H2" value="3547.5854049456498" />
+      <entry key="H4" value="5955.80331418271" />
+      <entry key="D1" value="11319.227041829447" />
+      <entry key="W1" value="12918.065379311489" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="5.0801878300552575E-188" />
+      <entry key="S10" value="2.2539272015873622E-94" />
+      <entry key="S30" value="6.085738610345869E-32" />
+      <entry key="S60" value="2.4669289836446197E-16" />
+      <entry key="M2" value="1.570646040215508E-8" />
+      <entry key="M5" value="7.558425373108468E-4" />
+      <entry key="M10" value="0.02749259058980986" />
+      <entry key="M15" value="0.09109135037239902" />
+      <entry key="M30" value="0.3018933529044272" />
+      <entry key="H1" value="0.5584850344184762" />
+      <entry key="H2" value="0.8488188158083125" />
+      <entry key="H4" value="1.282760065480998" />
+      <entry key="D1" value="2.493596460795357" />
+      <entry key="W1" value="2.918431641997855" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9726654473425658" />
+      <entry key="MS500" value="1.1176294433516565" />
+      <entry key="S2" value="1.948268654169908" />
+      <entry key="S5" value="2.4779539854109296" />
+      <entry key="S10" value="2.7502712425911735" />
+      <entry key="S30" value="7.091276795301572" />
+      <entry key="S60" value="23.87967454486116" />
+      <entry key="M2" value="65.02584203449766" />
+      <entry key="M5" value="177.2765878257283" />
+      <entry key="M10" value="347.39486054453346" />
+      <entry key="M15" value="525.7034713892559" />
+      <entry key="M30" value="1072.0667282297977" />
+      <entry key="H1" value="1990.5511301225401" />
+      <entry key="H2" value="3548.404772881022" />
+      <entry key="H4" value="5957.060694083587" />
+      <entry key="D1" value="11321.712338652778" />
+      <entry key="W1" value="12920.982449344168" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NZTgU9qKfro9LNAYQDhms74tNe" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Utente/Progetti/time-capsule/time-capsule/blog/2026-12&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Utente\Progetti\time-capsule\time-capsule\blog\2026-12" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-WS-263.8311.213" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="bbfbcdba-2063-4ba3-9e0c-0454822e8164" name="Changes" comment="" />
+      <created>1797453700753</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797453700753</updated>
+      <workItem from="1797453701797" duration="2980000" />
+      <workItem from="1797866211765" duration="10810000" />
+      <workItem from="1797877399095" duration="2061000" />
+      <workItem from="1797934521462" duration="3429000" />
+      <workItem from="1798718477807" duration="15515000" />
+    </task>
+    <task id="LOCAL-00001" summary="Update PJR Terms &amp; Conditions&#10;&#10;made them clearer&#10;+ added jetbrains stuff">
+      <option name="closed" value="true" />
+      <created>1797866722778</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797866722778</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Update PJR Terms &amp; Conditions&#10;&#10;made them clearer&#10;+ added jetbrains stuff" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update PJR Terms &amp; Conditions&#10;&#10;made them clearer&#10;+ added jetbrains stuff" />
+  </component>
+</project>
